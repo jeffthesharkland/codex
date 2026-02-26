@@ -1,0 +1,593 @@
+/* Variables base del tema claro */
+:root {
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --ink: #1b2233;
+  --muted: #5c677d;
+  --primary: #456c8d;
+  --secondary: #2f6f9f;
+  --accent: #4ea184;
+  --ok: #3fae79;
+  --card-shadow: 3px 3px 0 #263247;
+  --ring: 1px solid #2c3952;
+  --dot: rgba(18, 24, 38, 0.05);
+}
+
+/* Variables para modo oscuro */
+body.dark {
+  --bg: #151b28;
+  --surface: #1f283a;
+  --ink: #f5f8ff;
+  --muted: #c0cbe3;
+  --primary: #78a5c7;
+  --secondary: #6f9fc7;
+  --accent: #79bfa6;
+  --ok: #7ce8a0;
+  --card-shadow: 3px 3px 0 #0d111a;
+  --ring: 1px solid #dce6ff;
+  --dot: rgba(245, 248, 255, 0.14);
+}
+
+/* Reset minimo */
+* {
+  box-sizing: border-box;
+}
+
+/* Lienzo general y fondo con trama */
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "Nunito", sans-serif;
+  background:
+    radial-gradient(circle at 15% 18%, var(--dot) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(135deg, color-mix(in srgb, var(--secondary), white 95%) 0%, var(--bg) 44%),
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--primary), white 94%) 0%, transparent 28%);
+  position: relative;
+  animation: backgroundDrift 24s ease-in-out infinite alternate;
+}
+
+/* Capa animada para fondo dinamico sobrio */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -3;
+  background:
+    radial-gradient(35% 28% at 15% 22%, color-mix(in srgb, var(--secondary), transparent 84%) 0%, transparent 100%),
+    radial-gradient(30% 24% at 82% 74%, color-mix(in srgb, var(--accent), transparent 86%) 0%, transparent 100%);
+  animation: ambientFlow 18s ease-in-out infinite alternate;
+}
+
+/* Capa diagonal lenta para dar sensacion de movimiento continuo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -35%;
+  z-index: -4;
+  background: linear-gradient(120deg, transparent 35%, color-mix(in srgb, var(--secondary), transparent 92%) 50%, transparent 65%);
+  animation: ambientSweep 26s linear infinite;
+}
+
+/* Formas decorativas */
+.bg-shape {
+  position: fixed;
+  z-index: -1;
+  border-radius: 10px;
+  opacity: 0.08;
+  animation: blobFloat 20s ease-in-out infinite alternate;
+  border: var(--ring);
+}
+
+.bg-shape-1 {
+  width: 280px;
+  height: 280px;
+  background: color-mix(in srgb, var(--secondary), white 12%);
+  top: -84px;
+  right: -90px;
+}
+
+.bg-shape-2 {
+  width: 320px;
+  height: 320px;
+  background: color-mix(in srgb, var(--primary), white 16%);
+  left: -120px;
+  bottom: -130px;
+}
+
+/* Contenedor principal */
+.app-shell {
+  width: min(1220px, 94vw);
+  margin: 1.25rem auto 2rem;
+}
+
+/* Tarjeta base */
+.comic-card {
+  background: var(--surface);
+  border: var(--ring);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.comic-card::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  border: 1px dashed color-mix(in srgb, var(--ink), transparent 82%);
+  border-radius: 8px;
+}
+
+.panel-left,
+.panel-right {
+  clip-path: none;
+}
+
+.panel-tag {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 2;
+  font-family: "Nunito", sans-serif;
+  letter-spacing: 0.3px;
+  font-size: 0.74rem;
+  padding: 0.14rem 0.45rem;
+  border: var(--ring);
+  border-radius: 5px;
+  color: #fff;
+  background: color-mix(in srgb, var(--secondary), black 8%);
+  box-shadow: none;
+}
+
+/* Tipografias de titulos */
+h1, h2 {
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+h1 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  line-height: 0.9;
+  letter-spacing: 1.2px;
+  color: var(--primary);
+  text-shadow: 1px 1px 0 color-mix(in srgb, var(--accent), white 35%);
+}
+
+h2 {
+  font-family: "Nunito", sans-serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Tipografia para contenido */
+p, li, label, th, td, input, select, button, span {
+  font-family: "Nunito", sans-serif;
+}
+
+/* Encabezado */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--secondary), white 92%) 0%, color-mix(in srgb, var(--primary), white 92%) 100%);
+}
+
+.topbar .intro {
+  margin-top: 0.4rem;
+  color: #121b2f;
+  font-weight: 700;
+}
+
+.speech {
+  display: inline-block;
+  position: relative;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-top: 0.35rem;
+}
+
+.speech::after {
+  content: none;
+}
+
+body.dark .topbar .intro {
+  color: #eaf1ff;
+}
+
+/* Refuerzo de contraste para modo oscuro */
+body.dark .topbar {
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--secondary), black 45%) 0%,
+      color-mix(in srgb, var(--primary), black 48%) 100%
+    );
+}
+
+body.dark .pow-tag {
+  background: color-mix(in srgb, var(--primary), black 20%);
+}
+
+.pow-tag {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.2rem 0.66rem;
+  border: var(--ring);
+  border-radius: 4px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Pack de stickers estilo Jeff, integrado visualmente con el fondo */
+.jeff-stickers {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(3, 42px);
+  gap: 8px;
+  pointer-events: none;
+}
+
+/* Sticker base: burbuja suave + contraste automatico por tema */
+.jeff-sticker {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: var(--ring);
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 0.85rem;
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--secondary), black 12%) 0%,
+    color-mix(in srgb, var(--primary), black 10%) 100%
+  );
+  box-shadow: 1px 1px 0 color-mix(in srgb, var(--ink), transparent 40%);
+  animation: jeffBob 2.4s ease-in-out infinite;
+}
+
+/* Variantes de tono para que no se vean repetidos */
+.mood-happy { animation-delay: 0s; }
+.mood-wave { animation-delay: 0.2s; background: linear-gradient(150deg, color-mix(in srgb, var(--secondary), black 8%) 0%, color-mix(in srgb, var(--accent), black 16%) 100%); }
+.mood-smirk { animation-delay: 0.35s; }
+.mood-cry { animation-delay: 0.15s; background: linear-gradient(150deg, color-mix(in srgb, var(--primary), black 10%) 0%, color-mix(in srgb, var(--secondary), black 12%) 100%); }
+.mood-neutral { animation-delay: 0.4s; }
+.mood-formal { animation-delay: 0.55s; background: linear-gradient(150deg, color-mix(in srgb, var(--secondary), black 20%) 0%, color-mix(in srgb, var(--primary), black 15%) 100%); }
+
+body.dark .jeff-sticker {
+  color: #f6fbff;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--secondary), black 36%) 0%,
+    color-mix(in srgb, var(--primary), black 32%) 100%
+  );
+}
+
+/* Bloques de instrucciones y layout principal */
+.instructions {
+  margin-top: 1rem;
+  background:
+    linear-gradient(170deg, color-mix(in srgb, var(--accent), white 70%) 0%, var(--surface) 62%);
+}
+
+body.dark .instructions {
+  background:
+    linear-gradient(
+      170deg,
+      color-mix(in srgb, var(--accent), black 58%) 0%,
+      color-mix(in srgb, var(--surface), black 6%) 62%
+    );
+}
+
+.instructions ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.grid-layout {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1rem;
+}
+
+.form-card {
+  background:
+    linear-gradient(165deg, color-mix(in srgb, var(--secondary), white 92%) 0%, var(--surface) 45%);
+}
+
+.table-card {
+  background:
+    linear-gradient(165deg, color-mix(in srgb, var(--primary), white 93%) 0%, var(--surface) 42%);
+}
+
+body.dark .form-card {
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--secondary), black 58%) 0%,
+      color-mix(in srgb, var(--surface), black 6%) 45%
+    );
+}
+
+body.dark .table-card {
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--primary), black 58%) 0%,
+      color-mix(in srgb, var(--surface), black 6%) 42%
+    );
+}
+
+/* Formulario */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 800;
+}
+
+input, select {
+  border: var(--ring);
+  border-radius: 8px;
+  padding: 0.62rem 0.68rem;
+  background: #fff;
+  color: #101010;
+  outline: none;
+  transition: transform 130ms ease, box-shadow 130ms ease, background 140ms ease;
+}
+
+body.dark input, body.dark select {
+  background: #202b40;
+  color: #f5f8ff;
+  border-color: #dce6ff;
+}
+
+input:focus, select:focus {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent), white 20%);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.95rem;
+  flex-wrap: wrap;
+}
+
+/* Botones */
+.btn {
+  border: var(--ring);
+  border-radius: 8px;
+  padding: 0.62rem 0.92rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 1px 1px 0 color-mix(in srgb, var(--ink), transparent 35%);
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink), transparent 30%);
+  filter: saturate(1.01);
+}
+
+.btn:active {
+  transform: translate(0, 0);
+  box-shadow: 1px 1px 0 color-mix(in srgb, var(--ink), transparent 20%);
+}
+
+.btn-primary {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary), white 18%) 0%, var(--primary) 75%);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--secondary), white 18%) 0%, var(--secondary) 72%);
+  color: #f5f8ff;
+}
+
+.btn-ghost {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent), white 22%) 0%, var(--accent) 70%);
+  color: #12231b;
+}
+
+body.dark .btn-primary,
+body.dark .btn-secondary,
+body.dark .btn-ghost {
+  color: #ffffff;
+}
+
+/* Tabla de contactos */
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.badge {
+  border: var(--ring);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent), white 30%) 0%, var(--accent) 85%);
+  border-radius: 6px;
+  padding: 0.28rem 0.72rem;
+  font-weight: 900;
+  box-shadow: 1px 1px 0 color-mix(in srgb, var(--ink), transparent 30%);
+}
+
+body.dark .badge {
+  color: #0f1725;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent), white 8%) 0%,
+    color-mix(in srgb, var(--accent), black 12%) 100%
+  );
+}
+
+.table-wrap {
+  margin-top: 0.2rem;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.62rem 0.3rem;
+  text-align: left;
+  border-bottom: 1px dashed color-mix(in srgb, var(--ink), transparent 60%);
+}
+
+th {
+  color: var(--muted);
+  font-weight: 900;
+}
+
+body.dark th,
+body.dark td {
+  border-bottom-color: color-mix(in srgb, var(--ink), transparent 72%);
+}
+
+.table-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.action-btn {
+  border: var(--ring);
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: color-mix(in srgb, var(--secondary), white 25%);
+  color: #07131f;
+}
+
+.delete-btn {
+  background: color-mix(in srgb, var(--primary), white 5%);
+  color: #fff;
+}
+
+body.dark .edit-btn {
+  color: #ffffff;
+  background: color-mix(in srgb, var(--secondary), black 20%);
+}
+
+body.dark .delete-btn {
+  background: color-mix(in srgb, var(--primary), black 20%);
+}
+
+.empty-row {
+  text-align: center;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Animaciones */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  animation: revealUp 360ms ease forwards;
+}
+
+.delay-1 { animation-delay: 70ms; }
+.delay-2 { animation-delay: 130ms; }
+.delay-3 { animation-delay: 200ms; }
+
+@keyframes revealUp {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes blobFloat {
+  from { transform: translate(-6px, -8px) rotate(-2deg); }
+  to { transform: translate(8px, 8px) rotate(2deg); }
+}
+
+@keyframes ambientFlow {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  100% { transform: translate3d(2%, 1%, 0) scale(1.04); }
+}
+
+@keyframes ambientSweep {
+  from { transform: translateX(-12%) rotate(0deg); }
+  to { transform: translateX(12%) rotate(2deg); }
+}
+
+@keyframes jeffBob {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-3px) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes backgroundDrift {
+  0% {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 18px 14px, 20px -14px, -18px 16px;
+  }
+}
+
+/* Ajustes responsive */
+@media (max-width: 980px) {
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell {
+    width: min(1220px, 95vw);
+  }
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda Comic Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Comic+Neue:wght@400;700&family=Luckiest+Guy&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Formas decorativas de fondo -->
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <main class="app-shell">
+    <!-- Encabezado principal + cambio de tema -->
+    <header class="topbar comic-card panel-left reveal">
+      <div>
+        <span class="pow-tag">PANEL PROFESIONAL</span>
+        <h1>Agenda Comic Pro</h1>
+        <p class="intro speech">Gestiona contactos con estilo, orden y animaciones.</p>
+      </div>
+      <button id="themeToggle" class="btn btn-secondary" aria-label="Cambiar tema">Modo oscuro</button>
+    </header>
+    <!-- Stickers decorativos tipo Jeff: se adaptan al fondo claro/oscuro -->
+    <div class="jeff-stickers" aria-hidden="true">
+      <span class="jeff-sticker mood-happy">^_^</span>
+      <span class="jeff-sticker mood-wave">o/</span>
+      <span class="jeff-sticker mood-smirk">>:)</span>
+      <span class="jeff-sticker mood-cry">T_T</span>
+      <span class="jeff-sticker mood-neutral">-_-</span>
+      <span class="jeff-sticker mood-formal">:3</span>
+    </div>
+
+    <!-- Guía rápida de uso para el usuario -->
+    <section class="comic-card panel-right instructions reveal delay-1">
+      <h2>Instrucciones</h2>
+      <ol>
+        <li>Completa los 11 campos del formulario.</li>
+        <li>Selecciona primero el pais y despues la ciudad.</li>
+        <li>Presiona <strong>Guardar contacto</strong> para registrar.</li>
+        <li>Usa <strong>Editar</strong> en la tabla para modificar.</li>
+        <li>Usa <strong>Eliminar</strong> para borrar un contacto.</li>
+        <li>Prueba el boton de tema para modo claro/oscuro.</li>
+      </ol>
+    </section>
+
+    <section class="grid-layout">
+      <!-- Formulario de alta/edición de contactos -->
+      <article class="comic-card panel-left form-card reveal delay-2">
+        <h2 id="formTitle">Registrar contacto</h2>
+        <form id="contactForm" novalidate>
+          <input type="hidden" id="contactId" />
+
+          <div class="field-grid">
+            <label>Nombre
+              <input id="nombre" type="text" required />
+            </label>
+            <label>Apellido
+              <input id="apellido" type="text" required />
+            </label>
+            <label>Fecha de nacimiento
+              <input id="fechaNacimiento" type="date" required />
+            </label>
+            <label>Telefono
+              <input id="telefono" type="tel" required />
+            </label>
+            <label>Correo
+              <input id="correo" type="email" required />
+            </label>
+            <label>Empresa
+              <input id="empresa" type="text" required />
+            </label>
+            <label>Cargo
+              <input id="cargo" type="text" required />
+            </label>
+            <label>Direccion
+              <input id="direccion" type="text" required />
+            </label>
+            <label>Pais
+              <select id="pais" required>
+                <option value="">Selecciona un pais</option>
+              </select>
+            </label>
+            <label>Ciudad
+              <select id="ciudad" required disabled>
+                <option value="">Selecciona un pais primero</option>
+              </select>
+            </label>
+            <label>Notas
+              <input id="notas" type="text" required />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="saveBtn">Guardar contacto</button>
+            <button type="button" class="btn btn-ghost" id="cancelEditBtn" hidden>Cancelar edicion</button>
+          </div>
+        </form>
+      </article>
+
+      <!-- Tabla de resultados con acciones CRUD -->
+      <article class="comic-card panel-right table-card reveal delay-3">
+        <div class="table-header">
+          <h2>Listado de contactos</h2>
+          <span id="counterBadge" class="badge">0 contactos</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Telefono</th>
+                <th>Correo</th>
+                <th>Empresa</th>
+                <th>Ciudad</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="contactTableBody">
+              <tr>
+                <td colspan="6" class="empty-row">No hay contactos registrados.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
